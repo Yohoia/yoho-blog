@@ -9,7 +9,7 @@ declare module "react" {
       "blog-archive": ElementProps;
       "article-toc": ElementProps;
       "article-rail": ElementProps;
-      "dida-preview": ElementProps;
+      "project-demo": ElementProps;
       "clipper-preview": ElementProps;
       "project-links": ElementProps;
       "skills-grid": ElementProps;

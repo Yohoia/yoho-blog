@@ -41,7 +41,7 @@ export function registerClipperPreview(): void {
       this.state = state;
       let timeline: AnimationPlaybackControls | undefined;
       let visible = false;
-      let focused = this.contains(document.activeElement);
+
       let inPage = true;
       let lastPhase = "";
       const ease = cubicBezier(...motionTokens.easing);
@@ -85,13 +85,7 @@ export function registerClipperPreview(): void {
       };
 
       const resume = () => {
-        if (
-          !visible ||
-          !inPage ||
-          document.hidden ||
-          focused ||
-          reduced.matches
-        ) {
+        if (!visible || !inPage || document.hidden || reduced.matches) {
           timeline?.pause();
           return;
         }
@@ -119,24 +113,6 @@ export function registerClipperPreview(): void {
         visible = entry?.isIntersecting ?? false;
         resume();
       });
-      this.addEventListener(
-        "focusin",
-        () => {
-          focused = true;
-          resume();
-        },
-        { signal },
-      );
-      this.addEventListener(
-        "focusout",
-        (event) => {
-          focused =
-            event.relatedTarget instanceof Node &&
-            this.contains(event.relatedTarget);
-          resume();
-        },
-        { signal },
-      );
       reduced.addEventListener(
         "change",
         () => {

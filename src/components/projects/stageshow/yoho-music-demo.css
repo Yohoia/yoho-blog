@@ -1,0 +1,568 @@
+/* Yoho Music Stageshow demo — Authentic blush-peach backdrop, crimson #C8284B pills & EQ, native Lyrics stage & MacBook Notch */
+
+.ym-demo {
+  /* Authentic Yoho Music light tokens from hero.png & showcase.png */
+  --ym-bg-1: #f7ede5;
+  --ym-bg-2: #eddccf;
+  --ym-panel: #fbfbfc;
+  --ym-panel-foot: #f5f5f7;
+  --ym-ink: #1b1a1c;
+  --ym-muted: #706d73;
+  --ym-faint: #a4a1a8;
+  --ym-line: rgba(27, 26, 28, 0.08);
+  --ym-crimson: #c8284b;
+  --ym-crimson-soft: rgba(200, 40, 75, 0.11);
+  --ym-track: rgba(27, 26, 28, 0.11);
+
+  & .ss-stage {
+    --ss-font: var(--font-sans, system-ui, -apple-system, sans-serif);
+    --ss-text-strong: var(--ym-ink);
+    --ss-text: var(--ym-muted);
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(150deg, var(--ym-bg-1) 0%, var(--ym-bg-2) 100%);
+    box-shadow: inset 0 0 0 1px rgba(90, 56, 44, 0.1);
+  }
+
+  & .ss-stage[data-theme="dark"] {
+    --ym-bg-1: #211a1b;
+    --ym-bg-2: #151112;
+    --ym-panel: #1f1d20;
+    --ym-panel-foot: #1a181b;
+    --ym-ink: #f6f3f4;
+    --ym-muted: #a69fa4;
+    --ym-faint: #6f696e;
+    --ym-line: rgba(255, 255, 255, 0.09);
+    --ym-crimson: #e14264;
+    --ym-crimson-soft: rgba(225, 66, 100, 0.18);
+    --ym-track: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* Host-side zero-flash dark sync */
+:root[data-theme="dark"] .ym-demo .ss-stage {
+  --ym-bg-1: #211a1b;
+  --ym-bg-2: #151112;
+  --ym-panel: #1f1d20;
+  --ym-panel-foot: #1a181b;
+  --ym-ink: #f6f3f4;
+  --ym-muted: #a69fa4;
+  --ym-faint: #6f696e;
+  --ym-line: rgba(255, 255, 255, 0.09);
+  --ym-crimson: #e14264;
+  --ym-crimson-soft: rgba(225, 66, 100, 0.18);
+  --ym-track: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ym-demo .ss-stage {
+    --ym-bg-1: #211a1b;
+    --ym-bg-2: #151112;
+    --ym-panel: #1f1d20;
+    --ym-panel-foot: #1a181b;
+    --ym-ink: #f6f3f4;
+    --ym-muted: #a69fa4;
+    --ym-faint: #6f696e;
+    --ym-line: rgba(255, 255, 255, 0.09);
+    --ym-crimson: #e14264;
+    --ym-crimson-soft: rgba(225, 66, 100, 0.18);
+    --ym-track: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+.yohomusic-stageshow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.yohomusic-stageshow .ym-demo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Stage Layout ─── */
+
+.ym-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ─── Top MacBook Dynamic Notch (black #141313 + crimson #D9385A EQ bars from hero.png) ─── */
+
+.ym-notch-host {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+}
+
+.ym-notch {
+  position: relative;
+  width: 78px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 0 0 13px 13px;
+  background: #141313;
+  will-change: transform;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 8px 18px rgba(20, 12, 14, 0.28);
+  transition:
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+    height 280ms cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+    border-radius 240ms ease 100ms;
+}
+
+.ym-notch[data-open] {
+  width: 240px;
+  height: 58px;
+  border-radius: 0 0 16px 16px;
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 240ms ease;
+}
+
+.ym-notch__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 75ms ease,
+    visibility 0s linear 75ms;
+}
+
+.ym-notch__layer[data-on] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 180ms ease 110ms,
+    visibility 0s linear 0s;
+}
+
+.ym-notch__compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px;
+}
+
+.ym-notch__expanded {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 240px;
+  height: 58px;
+  padding: 0 12px;
+}
+
+.ym-notch__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ym-notch__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ym-notch__title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f6f4f0;
+  line-height: 1.3;
+}
+
+.ym-notch__sub {
+  font-size: 10px;
+  color: #a6a0a2;
+  line-height: 1.25;
+}
+
+.ym-notch__ctrls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ym-nbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #dbd6d8;
+}
+
+.ym-nbtn--play {
+  background: var(--ym-crimson);
+  color: #ffffff;
+}
+
+/* ─── Authentic Yoho Music Now Playing / Lyrics Surface ─── */
+
+.ym-panel {
+  position: absolute;
+  top: 68px;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ym-panel);
+  box-shadow:
+    inset 0 0 0 1px var(--ym-line),
+    0 10px 26px rgba(56, 32, 34, 0.12);
+}
+
+.ym-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px 0;
+}
+
+.ym-now-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ym-muted);
+}
+
+.ym-now-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ym-ink);
+}
+
+.ym-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ym-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ym-pill--crimson {
+  background: var(--ym-crimson);
+  color: #ffffff;
+}
+
+.ym-pill--soft {
+  background: var(--ym-crimson-soft);
+  color: var(--ym-crimson);
+}
+
+/* Split Layout: Cover (left) + Word-level LRC Lyrics (right) */
+.ym-split {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 6px 14px;
+}
+
+.ym-cover-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.ym-cover-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.ym-cover-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ym-ink);
+  line-height: 1.2;
+}
+
+.ym-source-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ym-crimson);
+  line-height: 1.2;
+}
+
+/* Album Art */
+.ym-art {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 5px 14px rgba(24, 14, 18, 0.16);
+}
+
+.ym-art--sm {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.ym-art--md {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.ym-art--lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 9px;
+}
+
+.ym-art__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.ym-art__layer[data-on] {
+  opacity: 1;
+}
+
+.ym-art__coast {
+  background: linear-gradient(155deg, #d84b68 0%, #992440 55%, #2b1822 100%);
+}
+
+.ym-coast__sun {
+  position: absolute;
+  top: 18%;
+  left: 24%;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: rgba(255, 226, 214, 0.85);
+}
+
+.ym-coast__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(38, 22, 34, 0.72), #1d121a);
+}
+
+.ym-art__rain {
+  background: linear-gradient(150deg, #4b68b4 0%, #24335e 56%, #14192b 100%);
+}
+
+.ym-rain__glow {
+  position: absolute;
+  top: 16%;
+  right: 16%;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background: rgba(178, 204, 255, 0.62);
+}
+
+.ym-rain__disc {
+  position: absolute;
+  left: 16%;
+  bottom: 16%;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Crimson Equalizer Bars inside Notch (matching hero.png!) */
+.ym-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+
+.ym-eq--sm {
+  height: 10px;
+}
+
+.ym-eq__bar {
+  width: 2px;
+  height: var(--ym-h);
+  border-radius: 999px;
+  background: #e14264;
+  transform-origin: bottom;
+  animation: ym-eq-bounce 820ms ease-in-out var(--ym-delay) infinite alternate;
+}
+
+@keyframes ym-eq-bounce {
+  from {
+    transform: scaleY(0.38);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Synced LRC Lyrics */
+.ym-lyrics-stage {
+  position: relative;
+  height: 76px;
+}
+
+.ym-lyrics {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 280ms ease,
+    visibility 0s linear 280ms;
+}
+
+.ym-lyrics[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 280ms ease 40ms,
+    visibility 0s linear 0s;
+}
+
+.ym-lyric-line {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ym-faint);
+  transition: color 240ms ease;
+}
+
+.ym-lyric-line[data-past] {
+  color: var(--ym-muted);
+}
+
+.ym-lyric-line[data-active] {
+  color: var(--ym-ink);
+  font-weight: 700;
+}
+
+/* Bottom Scrubber Footer */
+.ym-footer {
+  padding: 8px 13px 10px;
+  background: var(--ym-panel-foot);
+  border-top: 1px solid var(--ym-line);
+}
+
+.ym-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ym-time {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--ym-muted);
+  flex-shrink: 0;
+}
+
+.ym-progress-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ym-track);
+}
+
+.ym-progress-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ym-crimson);
+  transform-origin: left center;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Compact layout (316×256 on mobile) ─── */
+
+.ym-demo .ss-stage[data-layout="compact"] .ym-notch[data-open],
+.ym-demo .ss-stage[data-layout="compact"] .ym-notch__expanded {
+  width: 228px;
+  height: 54px;
+}
+
+.ym-demo .ss-stage[data-layout="compact"] .ym-panel {
+  top: 62px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+}
+
+.ym-demo .ss-stage[data-layout="compact"] .ym-split {
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 11px;
+}
+
+.ym-demo .ss-stage[data-layout="compact"] .ym-art--md {
+  width: 46px;
+  height: 46px;
+}
+
+.ym-demo .ss-stage[data-layout="compact"] .ym-notch .ym-art--md {
+  width: 28px;
+  height: 28px;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .ym-notch,
+  .ym-notch__layer,
+  .ym-art__layer,
+  .ym-eq__bar,
+  .ym-lyrics,
+  .ym-lyric-line,
+  .ym-progress-fill {
+    transition: none;
+    animation: none;
+  }
+}

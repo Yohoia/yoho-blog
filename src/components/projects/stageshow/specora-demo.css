@@ -1,0 +1,495 @@
+/* Specora Stageshow demo — Forest-sage Stamp Atlas (tilted-stack) + Editorial Spec Sheet */
+
+.sp-demo {
+  --sp-field-top: #569571;
+  --sp-field-bot: #3d7655;
+  --sp-trail: rgba(246, 236, 200, 0.42);
+  --sp-kicker: rgba(245, 241, 228, 0.82);
+  --sp-paper: #f4efe4;
+  --sp-paper-inset: #ebe4d5;
+  --sp-ink: #173326;
+  --sp-muted: #53685d;
+  --sp-line: rgba(23, 51, 38, 0.11);
+  --sp-btn-bg: #173326;
+  --sp-btn-fg: #f4efe4;
+  --sp-btn-ok-bg: #1f7a4c;
+  --sp-btn-ok-fg: #ffffff;
+  --sp-badge-bg: rgba(23, 51, 38, 0.08);
+
+  & .ss-stage {
+    --ss-font: var(--font-sans, system-ui, -apple-system, sans-serif);
+    --ss-text-strong: var(--sp-ink);
+    --ss-text: var(--sp-muted);
+    overflow: hidden;
+    border-radius: 12px;
+    background:
+      radial-gradient(
+        220px 180px at 24% 38%,
+        rgba(255, 248, 220, 0.14),
+        transparent 72%
+      ),
+      linear-gradient(150deg, var(--sp-field-top), var(--sp-field-bot));
+    box-shadow: inset 0 0 0 1px rgba(23, 51, 38, 0.18);
+  }
+
+  & .ss-stage[data-theme="dark"] {
+    --sp-field-top: #254434;
+    --sp-field-bot: #182e23;
+    --sp-trail: rgba(232, 220, 182, 0.28);
+    --sp-kicker: rgba(226, 236, 229, 0.72);
+    --sp-paper: #1e2421;
+    --sp-paper-inset: #272f2b;
+    --sp-ink: #eef2ee;
+    --sp-muted: #9eb0a5;
+    --sp-line: rgba(238, 242, 238, 0.11);
+    --sp-btn-bg: #eef2ee;
+    --sp-btn-fg: #14221b;
+    --sp-btn-ok-bg: #249b5f;
+    --sp-btn-ok-fg: #ffffff;
+    --sp-badge-bg: rgba(238, 242, 238, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* Host-side zero-flash dark sync */
+:root[data-theme="dark"] .sp-demo .ss-stage {
+  --sp-field-top: #254434;
+  --sp-field-bot: #182e23;
+  --sp-trail: rgba(232, 220, 182, 0.28);
+  --sp-kicker: rgba(226, 236, 229, 0.72);
+  --sp-paper: #1e2421;
+  --sp-paper-inset: #272f2b;
+  --sp-ink: #eef2ee;
+  --sp-muted: #9eb0a5;
+  --sp-line: rgba(238, 242, 238, 0.11);
+  --sp-btn-bg: #eef2ee;
+  --sp-btn-fg: #14221b;
+  --sp-btn-ok-bg: #249b5f;
+  --sp-btn-ok-fg: #ffffff;
+  --sp-badge-bg: rgba(238, 242, 238, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sp-demo .ss-stage {
+    --sp-field-top: #254434;
+    --sp-field-bot: #182e23;
+    --sp-trail: rgba(232, 220, 182, 0.28);
+    --sp-kicker: rgba(226, 236, 229, 0.72);
+    --sp-paper: #1e2421;
+    --sp-paper-inset: #272f2b;
+    --sp-ink: #eef2ee;
+    --sp-muted: #9eb0a5;
+    --sp-line: rgba(238, 242, 238, 0.11);
+    --sp-btn-bg: #eef2ee;
+    --sp-btn-fg: #14221b;
+    --sp-btn-ok-bg: #249b5f;
+    --sp-btn-ok-fg: #ffffff;
+    --sp-badge-bg: rgba(238, 242, 238, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+.specora-stageshow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.specora-stageshow .sp-demo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Layout: Tilted Stamp Atlas (left) + Editorial Spec Sheet (right) ─── */
+
+.sp-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  padding: 18px 18px 18px 24px;
+}
+
+.sp-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--sp-trail);
+  pointer-events: none;
+}
+
+/* ─── Tilted Postage Stamp Stack ─── */
+
+.sp-atlas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sp-atlas__kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sp-kicker);
+  white-space: nowrap;
+}
+
+.sp-pile {
+  position: relative;
+  width: 102px;
+  height: 136px;
+}
+
+.sp-stamp {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  will-change: transform;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.sp-stamp--back {
+  padding: 5px;
+  background: #ece6d8;
+  transform: translate(-5px, 6px) rotate(-6deg);
+  box-shadow: 0 6px 14px rgba(10, 28, 18, 0.24);
+}
+
+.sp-stamp--mid {
+  padding: 5px;
+  background: #f2ede2;
+  transform: translate(9px, -5px) rotate(5deg);
+  box-shadow: 0 7px 16px rgba(10, 28, 18, 0.24);
+}
+
+.sp-pile[data-picked] .sp-stamp--back {
+  transform: translate(-7px, 7px) rotate(-7deg);
+}
+
+.sp-pile[data-picked] .sp-stamp--mid {
+  transform: translate(11px, -6px) rotate(6deg);
+}
+
+.sp-stamp__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.sp-stamp__linear {
+  background: linear-gradient(170deg, #4b74c9 0%, #3757a3 55%, #1c2745 100%);
+}
+
+.sp-stamp__sky {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.sp-stamp__hill {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: -6px;
+  height: 46px;
+  border-radius: 50% 50% 0 0;
+  background: #2f7d57;
+}
+
+.sp-stamp__notion {
+  background: linear-gradient(160deg, #dfdacd 0%, #c8c0ae 100%);
+}
+
+.sp-stamp__paper {
+  position: absolute;
+  inset: 12px 10px 26px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.sp-stamp__ink {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: #2b2926;
+}
+
+.sp-stamp--top {
+  z-index: 2;
+  transform: rotate(-2.5deg);
+  filter: drop-shadow(0 8px 16px rgba(10, 28, 18, 0.34));
+}
+
+.sp-stamp--top[data-picked] {
+  transform: translateY(-4px) rotate(0deg) scale(1.035);
+  filter: drop-shadow(0 14px 22px rgba(10, 28, 18, 0.42));
+}
+
+.sp-stamp__photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.sp-stamp__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Editorial Brand Spec Sheet Card (uniform 18px outer gutters) ─── */
+
+.sp-sheet {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 14px 13px;
+  border-radius: 11px;
+  background: var(--sp-paper);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 12px 28px rgba(11, 30, 20, 0.28);
+  transition: box-shadow 260ms ease;
+}
+
+.sp-sheet[data-picked] {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.65),
+    0 16px 32px rgba(11, 30, 20, 0.36);
+}
+
+.sp-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sp-sheet__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-sheet__name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sp-ink);
+  line-height: 1.1;
+}
+
+.sp-sheet__sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sp-muted);
+}
+
+.sp-sheet__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--sp-badge-bg);
+  color: var(--sp-ink);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* Color Swatches Strip */
+.sp-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sp-swatch {
+  height: 30px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+}
+
+.sp-swatch[data-active] {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px var(--sp-paper),
+    0 0 0 3.5px var(--sp-ink);
+}
+
+/* Active Token & Hex Row */
+.sp-token-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--sp-paper-inset);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+}
+
+.sp-token-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: background 220ms ease;
+}
+
+.sp-token-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--sp-ink);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-token-hex {
+  color: var(--sp-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Typography Specimen Strip */
+.sp-specimen {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-specimen__glyphs {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sp-ink);
+  line-height: 1;
+}
+
+.sp-specimen__meta {
+  font-size: 10.5px;
+  color: var(--sp-muted);
+}
+
+/* Copy CSS Button */
+.sp-copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: var(--sp-btn-bg);
+  color: var(--sp-btn-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition:
+    background 240ms ease,
+    color 240ms ease,
+    transform 160ms ease;
+}
+
+.sp-copy-btn[data-copied] {
+  background: var(--sp-btn-ok-bg);
+  color: var(--sp-btn-ok-fg);
+}
+
+.sp-copy-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sp-copy-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ─── Compact layout (316×256 on mobile) ─── */
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-scene {
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 16px 16px 20px;
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-atlas__kicker {
+  display: none;
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-pile {
+  width: 84px;
+  height: 112px;
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-stamp--back {
+  transform: translate(-5px, 5px) rotate(-5.5deg);
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-stamp--mid {
+  transform: translate(7px, -4px) rotate(4.5deg);
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-sheet {
+  gap: 9px;
+  padding: 11px 11px 11px;
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-swatch {
+  height: 26px;
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-sheet__badge {
+  display: none;
+}
+
+.sp-demo .ss-stage[data-layout="compact"] .sp-token-hex {
+  display: none;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .sp-stamp,
+  .sp-sheet,
+  .sp-swatch,
+  .sp-token-dot,
+  .sp-copy-btn {
+    transition: none;
+  }
+}

@@ -33,19 +33,46 @@ test("public article collection filters drafts and archived articles, preserving
     "2026-10-01T00:00:00.000Z",
   );
 });
-test("real content and latest project/skill changes survive migration", async () => {
+test("real content and the published portfolio are available", async () => {
   assert.deepEqual(
     (await getBlogEntries()).map((e) => e.id),
     ["knn", "machine-learning-overview"],
   );
+  const projects = await getProjects();
   assert.deepEqual(
-    (await getProjects()).map((e) => e.data.title),
-    ["DiDa-todo", "yoho-web-clipper"],
+    projects.map((e) => e.data.title),
+    [
+      "DiDa",
+      "yoho-web-clipper",
+      "PageHush",
+      "SayRel",
+      "Yoho Music",
+      "Rimo",
+      "Specora",
+      "Yoho CLI",
+    ],
   );
+  assert.deepEqual(
+    projects.map((entry) => entry.data.demo),
+    [
+      "dida",
+      "clipper",
+      "pagehush",
+      "sayrel",
+      "yoho-music",
+      "rimo",
+      "specora",
+      "yoho-cli",
+    ],
+  );
+  const dida = projects.find((entry) => entry.id === "dida-todo")?.data;
+  assert.equal(dida?.url, "https://dida.yohoia.cn/");
+  assert.equal(dida?.demo, "dida");
+  assert.equal(dida?.repository, undefined);
   const skills = await getSkills();
   assert.deepEqual(
     skills.map((e) => e.data.title),
-    ["yoho-speckit", "yoho-retro-poster"],
+    ["yoho-speckit", "yoho-retro-poster", "yoho-standard-readme"],
   );
   for (const entry of skills)
     assert.equal(

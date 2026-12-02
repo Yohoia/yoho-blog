@@ -1,0 +1,442 @@
+/* 拾页 PageHush Clipper Stageshow demo — Web article + right-docked sage-paper extension drawer */
+
+.cl-demo {
+  --cl-desk-1: #e4ebe2;
+  --cl-desk-2: #d2ddd0;
+  --cl-web-bg: #fafaf7;
+  --cl-web-bar: #f1f3ee;
+  --cl-drawer: #f8f7f1;
+  --cl-ink: #1f2b22;
+  --cl-muted: #5f6d61;
+  --cl-line: rgba(31, 43, 34, 0.1);
+  --cl-moss: #466048;
+  --cl-moss-soft: rgba(70, 96, 72, 0.12);
+  --cl-moss-ring: rgba(70, 96, 72, 0.36);
+  --cl-paper: #ffffff;
+  --cl-paper-fold: #dce2d9;
+
+  & .ss-stage {
+    --ss-font: var(--font-sans, system-ui, -apple-system, sans-serif);
+    --ss-text-strong: var(--cl-ink);
+    --ss-text: var(--cl-muted);
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(150deg, var(--cl-desk-1), var(--cl-desk-2));
+    box-shadow: inset 0 0 0 1px rgba(31, 43, 34, 0.09);
+  }
+
+  & .ss-stage[data-theme="dark"] {
+    --cl-desk-1: #1c241e;
+    --cl-desk-2: #141a15;
+    --cl-web-bg: #181c19;
+    --cl-web-bar: #202521;
+    --cl-drawer: #212622;
+    --cl-ink: #edf2ec;
+    --cl-muted: #9aa99c;
+    --cl-line: rgba(237, 242, 236, 0.11);
+    --cl-moss: #6d9a72;
+    --cl-moss-soft: rgba(109, 154, 114, 0.18);
+    --cl-moss-ring: rgba(109, 154, 114, 0.45);
+    --cl-paper: #2a312c;
+    --cl-paper-fold: #3c463f;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* Host-side zero-flash dark sync */
+:root[data-theme="dark"] .cl-demo .ss-stage {
+  --cl-desk-1: #1c241e;
+  --cl-desk-2: #141a15;
+  --cl-web-bg: #181c19;
+  --cl-web-bar: #202521;
+  --cl-drawer: #212622;
+  --cl-ink: #edf2ec;
+  --cl-muted: #9aa99c;
+  --cl-line: rgba(237, 242, 236, 0.11);
+  --cl-moss: #6d9a72;
+  --cl-moss-soft: rgba(109, 154, 114, 0.18);
+  --cl-moss-ring: rgba(109, 154, 114, 0.45);
+  --cl-paper: #2a312c;
+  --cl-paper-fold: #3c463f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cl-demo .ss-stage {
+    --cl-desk-1: #1c241e;
+    --cl-desk-2: #141a15;
+    --cl-web-bg: #181c19;
+    --cl-web-bar: #202521;
+    --cl-drawer: #212622;
+    --cl-ink: #edf2ec;
+    --cl-muted: #9aa99c;
+    --cl-line: rgba(237, 242, 236, 0.11);
+    --cl-moss: #6d9a72;
+    --cl-moss-soft: rgba(109, 154, 114, 0.18);
+    --cl-moss-ring: rgba(109, 154, 114, 0.45);
+    --cl-paper: #2a312c;
+    --cl-paper-fold: #3c463f;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+.clipper-stageshow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.clipper-stageshow .cl-demo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Scene: Bleed web page (left) + Docked 拾页 Extension Drawer (right) ─── */
+
+.cl-scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Background web page bleeding off left & bottom */
+.cl-webpage {
+  position: absolute;
+  top: 16px;
+  left: -14px;
+  bottom: -14px;
+  width: 236px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0 10px 0 0;
+  background: var(--cl-web-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--cl-line),
+    0 8px 20px rgba(24, 34, 26, 0.08);
+}
+
+.cl-webbar {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px 0 28px;
+  background: var(--cl-web-bar);
+  border-bottom: 1px solid var(--cl-line);
+}
+
+.cl-webbar__pill {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--cl-muted);
+}
+
+.cl-article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px 28px;
+}
+
+.cl-extract-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  margin: -9px -10px;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    background 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.cl-extract-box[data-on] {
+  background: var(--cl-moss-soft);
+  box-shadow: inset 0 0 0 1px var(--cl-moss-ring);
+}
+
+.cl-article__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--cl-ink);
+  line-height: 1.25;
+}
+
+.cl-article__lead {
+  margin: 0;
+  font-size: 10.75px;
+  line-height: 1.55;
+  color: var(--cl-muted);
+}
+
+.cl-article__noise {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--cl-line);
+  opacity: 0.65;
+}
+
+/* ─── Right-Docked 拾页 Extension Drawer (uniform 16px top/right/bottom gutter) ─── */
+
+.cl-drawer {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 184px;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--cl-drawer);
+  box-shadow:
+    inset 0 0 0 1px var(--cl-line),
+    0 14px 32px rgba(20, 34, 24, 0.2);
+}
+
+.cl-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 240ms ease,
+    visibility 0s linear 240ms;
+}
+
+.cl-view[data-active] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 260ms ease 40ms,
+    visibility 0s linear 0s;
+}
+
+/* Clip View */
+.cl-view--clip {
+  gap: 11px;
+}
+
+.cl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cl-brand__logo {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.cl-brand__name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cl-ink);
+}
+
+.cl-folder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--cl-moss-soft);
+  color: var(--cl-moss);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.cl-clip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--cl-moss);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cl-clip-btn__label {
+  color: #ffffff;
+}
+
+.cl-clip-btn__kbd {
+  margin-left: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: #dbe8dc;
+}
+
+.cl-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cl-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--cl-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cl-mode-row[data-active] {
+  background: var(--cl-moss-soft);
+  color: var(--cl-ink);
+  font-weight: 600;
+}
+
+.cl-mode-ico,
+.cl-mode-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.cl-mode-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.cl-mode-check {
+  color: var(--cl-moss);
+}
+
+/* Saved Folded-Paper View (matching preview-success.png!) */
+.cl-view--saved {
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 13px 13px;
+  text-align: center;
+}
+
+.cl-paper-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 54px;
+  border-radius: 4px;
+  background: var(--cl-paper);
+  color: var(--cl-moss);
+  box-shadow:
+    inset 0 0 0 1px var(--cl-line),
+    0 6px 14px rgba(24, 38, 28, 0.1);
+}
+
+.cl-paper-mark__fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(
+    225deg,
+    var(--cl-drawer) 50%,
+    var(--cl-paper-fold) 50%
+  );
+}
+
+.cl-saved__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.cl-saved__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cl-ink);
+}
+
+.cl-saved__meta {
+  font-size: 10.5px;
+  color: var(--cl-muted);
+}
+
+.cl-saved__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.cl-open-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--cl-moss);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cl-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--cl-line);
+  color: var(--cl-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ─── Compact layout (316×256 on mobile) ─── */
+
+.cl-demo .ss-stage[data-layout="compact"] .cl-webpage {
+  width: 162px;
+}
+
+.cl-demo .ss-stage[data-layout="compact"] .cl-drawer {
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: 174px;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .cl-extract-box,
+  .cl-view {
+    transition: none;
+  }
+}

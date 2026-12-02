@@ -1,7 +1,7 @@
 ---
 title: yoho-speckit
-description: 从公开网站提取设计证据，把视觉语言整理成可追溯、可复用的设计规范与预览。
-descriptionEn: Extract design evidence from public websites and turn their visual language into traceable, reusable design specifications and previews.
+description: 从公开网站提取设计证据，生成设计规范、CSS、Tailwind、设计令牌和本地预览。
+descriptionEn: Extract design evidence from public websites and export guidelines, CSS, Tailwind, design tokens, and a local preview.
 subtitle: 网站设计语言提取
 subtitleEn: Extract a website’s design language
 url: https://github.com/Yohoia/yoho-speckit

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Terminal } from "lucide-react";
 import type { Locale } from "@/config/locale";
 import { iconTokens } from "@/config/icons";
 import { projectsContent } from "@/features/projects/project-content";
@@ -6,6 +6,7 @@ import type { ProjectEntry } from "@/lib/content";
 import { Media } from "@/components/ui/Media";
 import { DidaPreview } from "./DidaPreview";
 import { ClipperPreview } from "./ClipperPreview";
+import { ProductDemo } from "./ProductDemo";
 export function ProjectsPage({
   locale,
   projects,
@@ -39,12 +40,24 @@ export function ProjectsPage({
               >
                 <div className="project-info">
                   <div className="project-identity">
-                    <Media
-                      src={data.logo}
-                      alt=""
-                      width={48}
-                      className="project-logo"
-                    />
+                    {data.logo ? (
+                      <Media
+                        src={data.logo}
+                        alt=""
+                        width={48}
+                        className="project-logo"
+                      />
+                    ) : (
+                      <span
+                        className="project-logo-placeholder"
+                        aria-hidden="true"
+                      >
+                        <Terminal
+                          size={24}
+                          strokeWidth={iconTokens.strokeWidth}
+                        />
+                      </span>
+                    )}
                     <h2
                       id={`project-${id}-title`}
                       className="text-section font-semibold"
@@ -60,44 +73,53 @@ export function ProjectsPage({
                       {String(index + 1).padStart(2, "0")}
                     </p>
                     <project-links className="project-links">
-                      <a
-                        href={data.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        <span className="project-link-label">
-                          {(locale === "zh"
-                            ? data.linkLabel
-                            : data.linkLabelEn) ?? t.visit}
-                        </span>
-                        <ArrowRight
-                          size={iconTokens.size.small}
-                          strokeWidth={iconTokens.strokeWidth}
-                        />
-                      </a>
-                      <a
-                        href={data.repository}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-source"
-                        aria-label={`${data.title} · ${t.source}`}
-                      >
-                        <span className="project-link-label">GitHub</span>
-                        <ArrowUpRight
-                          size={iconTokens.size.small}
-                          strokeWidth={iconTokens.strokeWidth}
-                        />
-                      </a>
+                      {data.url && (
+                        <a
+                          href={data.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link"
+                        >
+                          <span className="project-link-label">
+                            {(locale === "zh"
+                              ? data.linkLabel
+                              : data.linkLabelEn) ?? t.visit}
+                          </span>
+                          <ArrowRight
+                            size={iconTokens.size.small}
+                            strokeWidth={iconTokens.strokeWidth}
+                          />
+                        </a>
+                      )}
+                      {data.repository && (
+                        <a
+                          href={data.repository}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            data.url ? "project-source" : "project-link"
+                          }
+                          aria-label={`${data.title} · ${t.source}`}
+                        >
+                          <span className="project-link-label">GitHub</span>
+                          <ArrowUpRight
+                            size={iconTokens.size.small}
+                            strokeWidth={iconTokens.strokeWidth}
+                          />
+                        </a>
+                      )}
                     </project-links>
                   </div>
                 </div>
-                {data.demo === "dida" && (
-                  <DidaPreview locale={locale} title={data.title} />
-                )}
+                {data.demo === "dida" && <DidaPreview locale={locale} />}
                 {data.demo === "clipper" && (
                   <ClipperPreview locale={locale} title={data.title} />
                 )}
+                {data.demo &&
+                  data.demo !== "dida" &&
+                  data.demo !== "clipper" && (
+                    <ProductDemo demo={data.demo} locale={locale} />
+                  )}
               </article>
             </li>
           ))}

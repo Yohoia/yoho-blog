@@ -28,8 +28,8 @@
     "height": 1254
   },
   "/media/projects/dida-logo.png": {
-    "width": 480,
-    "height": 345
+    "width": 128,
+    "height": 128
   },
   "/media/skills/yoho-speckit.png": {
     "width": 1448,
@@ -70,5 +70,29 @@
   "/media/blog/knn/cover.png": {
     "width": 1672,
     "height": 941
+  },
+  "/media/projects/pagehush.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/media/projects/rimo.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/media/projects/specora.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/media/projects/yoho-music.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/media/projects/sayrel.svg": {
+    "width": 48,
+    "height": 48
+  },
+  "/media/skills/yoho-standard-readme.png": {
+    "width": 1448,
+    "height": 1086
   }
 }

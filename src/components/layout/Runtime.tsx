@@ -16,7 +16,7 @@ function initialize() {
       import("@/lib/behaviors/blog"),
       import("@/lib/behaviors/article-toc"),
       import("@/lib/behaviors/article-rail"),
-      import("@/lib/behaviors/dida-preview"),
+      import("@/lib/behaviors/project-demo"),
       import("@/lib/behaviors/clipper-preview"),
       import("@/lib/behaviors/project-links"),
       import("@/lib/behaviors/skills"),
@@ -32,7 +32,7 @@ function initialize() {
     modules[6].registerBlogArchive();
     modules[7].registerArticleToc();
     modules[8].registerArticleRail();
-    modules[9].registerDidaPreview();
+    modules[9].registerProjectDemo();
     modules[10].registerClipperPreview();
     modules[11].registerProjectLinks();
     modules[12].registerSkillsGrid();

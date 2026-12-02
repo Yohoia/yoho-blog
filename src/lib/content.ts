@@ -19,18 +19,34 @@ const blogSchema = common.extend({
   thumbnail: z.string().optional(),
   thumbnailAlt: z.string().optional(),
 });
-const projectSchema = common.extend({
-  descriptionEn: z.string(),
-  summary: z.string(),
-  summaryEn: z.string(),
-  url: z.url(),
-  repository: z.url(),
-  logo: z.string(),
-  demo: z.enum(["dida", "clipper"]).optional(),
-  order: z.number(),
-  linkLabel: z.string().optional(),
-  linkLabelEn: z.string().optional(),
-});
+const projectDemoIds = [
+  "dida",
+  "clipper",
+  "pagehush",
+  "sayrel",
+  "yoho-music",
+  "rimo",
+  "specora",
+  "yoho-cli",
+] as const;
+export type ProjectDemoId = (typeof projectDemoIds)[number];
+
+const projectSchema = common
+  .extend({
+    descriptionEn: z.string(),
+    summary: z.string(),
+    summaryEn: z.string(),
+    url: z.url().optional(),
+    repository: z.url().optional(),
+    logo: z.string().optional(),
+    demo: z.enum(projectDemoIds).optional(),
+    order: z.number(),
+    linkLabel: z.string().optional(),
+    linkLabelEn: z.string().optional(),
+  })
+  .refine((project) => project.url || project.repository, {
+    message: "A project needs a product URL or a repository URL",
+  });
 const skillSchema = common.extend({
   descriptionEn: z.string(),
   subtitle: z.string(),

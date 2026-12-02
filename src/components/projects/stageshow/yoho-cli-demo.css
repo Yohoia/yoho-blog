@@ -1,0 +1,232 @@
+/* Yoho CLI Stageshow demo — Full-bleed dark obsidian terminal, keyboard-driven */
+
+.yc-demo {
+  --yc-bg: #1b1f28;
+  --yc-cyan: #77d2d9;
+  --yc-mint: #7ec48c;
+  --yc-text: #eef2f7;
+  --yc-muted: #a6b0c3;
+  --yc-dim: #818ba1;
+
+  & .ss-stage {
+    --ss-font: var(--font-sans, system-ui, -apple-system, sans-serif);
+    --ss-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--yc-bg);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  & .ss-stage[data-theme="dark"] {
+    --yc-bg: #171b23;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* Host-side zero-flash dark sync */
+:root[data-theme="dark"] .yc-demo .ss-stage {
+  --yc-bg: #171b23;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .yc-demo .ss-stage {
+    --yc-bg: #171b23;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+.yohocli-stageshow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.yohocli-stageshow .yc-demo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Full-bleed dark terminal filling the entire stage ─── */
+
+.yc-window {
+  position: absolute;
+  inset: 0;
+  --ss-term-bg: var(--yc-bg);
+  --ss-term-path: var(--yc-cyan);
+  --ss-term-sigil: var(--yc-mint);
+  --ss-term-ok: var(--yc-mint);
+  --ss-term-dim: var(--yc-dim);
+  --ss-radius-window: 12px;
+}
+
+.yc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 2px 16px 14px;
+  font-size: 10.75px;
+  line-height: 1.5;
+}
+
+/* Header banner */
+.yc-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yc-banner__name {
+  color: var(--yc-mint);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.yc-banner__ver {
+  color: var(--yc-cyan);
+  font-weight: 600;
+  font-size: 10.5px;
+}
+
+.yc-banner__tag {
+  color: var(--yc-dim);
+  font-size: 10.5px;
+}
+
+/* Prior skill list block */
+.yc-history {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.yc-prompt--dim {
+  opacity: 0.78;
+}
+
+.yc-catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 10px;
+}
+
+.yc-cat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.yc-cat-name {
+  width: 52px;
+  color: var(--yc-cyan);
+  font-weight: 600;
+}
+
+.yc-cat-ver {
+  color: var(--yc-mint);
+}
+
+.yc-cat-desc {
+  color: var(--yc-dim);
+}
+
+/* Active live command row */
+.yc-live-row {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.yc-prompt {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.yc-caret-slot {
+  display: inline-flex;
+  align-items: baseline;
+  transition: opacity 160ms ease;
+}
+
+.yc-caret-slot[data-hide] {
+  opacity: 0;
+}
+
+/* Output stream lines (pure opacity fade — zero transform hop) */
+.yc-output {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+.yc-line {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.yc-line[data-on] {
+  opacity: 1;
+}
+
+.yc-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.yc-dot-mark {
+  color: var(--yc-cyan);
+  font-weight: 700;
+}
+
+.yc-muted {
+  color: var(--yc-muted);
+}
+
+.yc-strong {
+  color: var(--yc-text);
+  font-weight: 600;
+}
+
+.yc-path-row {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(119, 210, 217, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(119, 210, 217, 0.2);
+}
+
+.yc-chevron {
+  color: var(--yc-cyan);
+  font-weight: 700;
+}
+
+.yc-path {
+  color: var(--yc-cyan);
+  font-weight: 500;
+}
+
+/* ─── Compact layout (316×256 on mobile) ─── */
+
+.yc-demo .ss-stage[data-layout="compact"] .yc-body {
+  padding: 2px 12px 12px;
+  font-size: 10.25px;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .yc-line {
+    transition: none;
+  }
+}

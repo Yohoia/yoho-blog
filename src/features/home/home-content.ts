@@ -17,8 +17,13 @@ export const terminalContent = {
     },
     {
       name: "DiDa",
-      href: "https://todo.yohoia.cn",
-      description: "— Turn ideas into tasks and stay focused on what matters",
+      href: "https://dida.yohoia.cn",
+      description: "— A frosted-glass to-do list for the Mac desktop",
+    },
+    {
+      name: "SayRel",
+      href: "https://sayrel.yohoia.cn",
+      description: "— Dictate, translate, and ask questions on your Mac",
     },
     {
       name: "Specora",

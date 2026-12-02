@@ -1,0 +1,576 @@
+/* Rimo Stageshow demo — Tactile Apple TV Siri Remote + Keynote slide deck */
+
+.rm-demo {
+  --rm-bg-top: #1a2130;
+  --rm-bg-bot: #111622;
+  --rm-ink: #f1f5fb;
+  --rm-muted: #9aa7bc;
+  --rm-faint: #75839a;
+  --rm-chip-bg: #202838;
+  --rm-chip-line: rgba(255, 255, 255, 0.1);
+  --rm-accent: #6cb4ff;
+  --rm-accent-bg: rgba(108, 180, 255, 0.2);
+  --rm-accent-line: rgba(108, 180, 255, 0.52);
+  --rm-bt: #4ade80;
+
+  & .ss-stage {
+    --ss-font: var(--font-sans, system-ui, -apple-system, sans-serif);
+    --ss-text-strong: var(--rm-ink);
+    --ss-text: var(--rm-muted);
+    --ss-text-faint: var(--rm-faint);
+    overflow: hidden;
+    border-radius: 12px;
+    background:
+      radial-gradient(
+        180px 160px at 18% 50%,
+        rgba(108, 180, 255, 0.12),
+        transparent 72%
+      ),
+      linear-gradient(155deg, var(--rm-bg-top), var(--rm-bg-bot));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  & .ss-stage[data-theme="dark"] {
+    --rm-bg-top: #151b28;
+    --rm-bg-bot: #0c1019;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* Host-side zero-flash dark sync */
+:root[data-theme="dark"] .rm-demo .ss-stage {
+  --rm-bg-top: #151b28;
+  --rm-bg-bot: #0c1019;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rm-demo .ss-stage {
+    --rm-bg-top: #151b28;
+    --rm-bg-bot: #0c1019;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+
+.rimo-stageshow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.rimo-stageshow .rm-demo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Two-column hardware + deck stage (uniform 20px outer gutters) ─── */
+
+.rm-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  padding: 20px;
+}
+
+.rm-hardware {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Apple TV Siri Remote (brushed silver aluminum) ─── */
+
+.rm-remote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 66px;
+  padding: 10px 7px 12px;
+  border-radius: 14px;
+  background: linear-gradient(
+    102deg,
+    #b5bcc6 0%,
+    #e8ecf1 28%,
+    #cfd5de 62%,
+    #9ca4b0 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(20, 26, 36, 0.35),
+    0 12px 24px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 180ms ease;
+}
+
+.rm-remote[data-pressed] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(20, 26, 36, 0.35),
+    0 0 0 1px rgba(108, 180, 255, 0.38),
+    0 10px 22px rgba(0, 0, 0, 0.5);
+}
+
+.rm-remote__power {
+  align-self: flex-end;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  margin-bottom: 7px;
+  border-radius: 50%;
+  background: #232730;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.7);
+}
+
+/* Clickpad ring */
+.rm-pad {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #292e38 0%, #171a21 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(20, 24, 32, 0.5);
+  transition: box-shadow 180ms ease;
+}
+
+.rm-pad[data-pressed] {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.14),
+    0 0 0 1.5px var(--rm-accent),
+    0 0 16px rgba(108, 180, 255, 0.45);
+}
+
+.rm-pad__center {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 35%, #2f3541 0%, #1a1e26 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.rm-pad__dot {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #8b95a6;
+  transform: translateX(-50%);
+}
+
+.rm-pad__dot--up {
+  top: 4px;
+}
+
+.rm-pad__dot--down {
+  bottom: 4px;
+}
+
+.rm-pad__dir {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  color: #aeb7c6;
+  transform: translateY(-50%);
+  will-change: transform;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-pad__dir--left {
+  left: 1px;
+}
+
+.rm-pad__dir--right {
+  right: 1px;
+}
+
+.rm-pad__dir[data-active] {
+  background: var(--rm-accent);
+  color: #0e1624;
+  transform: translateY(-50%) scale(1.16);
+}
+
+/* Lower remote physical buttons */
+.rm-keys {
+  display: grid;
+  grid-template-columns: repeat(2, 20px);
+  gap: 7px 8px;
+  align-items: stretch;
+}
+
+.rm-keys__left {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rm-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2b303a 0%, #1c2028 100%);
+  color: #d8dee8;
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.rm-key--round {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rm-key--tv {
+  font-size: 7.5px;
+  letter-spacing: 0.02em;
+}
+
+.rm-key--rocker {
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 47px;
+  padding: 5px 0;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rm-rocker__sep {
+  width: 10px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Right column: Profile + Mapping Pill + Keynote Slides ─── */
+
+.rm-deck-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rm-profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rm-app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--rm-chip-bg);
+  box-shadow: inset 0 0 0 1px var(--rm-chip-line);
+  color: var(--rm-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rm-app-chip__name {
+  color: var(--rm-ink);
+}
+
+.rm-bt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rm-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rm-bt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rm-bt);
+}
+
+.rm-map-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.rm-map-bar[data-pulse] {
+  background: var(--rm-accent-bg);
+  box-shadow: inset 0 0 0 1px var(--rm-accent-line);
+}
+
+.rm-map-trigger {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--rm-muted);
+}
+
+.rm-map-bar[data-pulse] .rm-map-trigger {
+  color: #dbeafe;
+}
+
+.rm-map-arrow {
+  color: var(--rm-accent);
+  flex-shrink: 0;
+}
+
+.rm-map-action {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--rm-ink);
+}
+
+/* ─── Keynote Slide Viewport (fills exact bottom gutter = 20px) ─── */
+
+.rm-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 12px 24px rgba(0, 0, 0, 0.34);
+}
+
+.rm-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 15px 0;
+  color: #f3f7ff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 280ms;
+}
+
+.rm-slide[data-active] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.rm-slide--0 {
+  background:
+    radial-gradient(
+      150px 100px at 90% 12%,
+      rgba(96, 165, 250, 0.24),
+      transparent 70%
+    ),
+    linear-gradient(145deg, #1f334f 0%, #152338 100%);
+}
+
+.rm-slide--1 {
+  background:
+    radial-gradient(
+      170px 110px at 88% 14%,
+      rgba(129, 140, 248, 0.32),
+      transparent 70%
+    ),
+    linear-gradient(138deg, #2d4d88 0%, #192d54 100%);
+}
+
+.rm-slide__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rm-slide__kicker {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #b4c8e6;
+}
+
+.rm-slide__num {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9bb8e3;
+}
+
+.rm-slide__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rm-slide__title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.rm-slide__sub {
+  font-size: 11px;
+  color: #cddcf2;
+}
+
+/* Flush footer bar sharing exact 15px left edge with slide title */
+.rm-slide__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 -15px;
+  padding: 10px 15px 13px;
+  background: rgba(10, 16, 28, 0.26);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rm-slide__meta {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #dbe8fb;
+}
+
+.rm-slide__sep {
+  color: #88a7d6;
+  font-size: 10.5px;
+}
+
+/* Persistent pagination dots pinned on the right of the slide footer */
+.rm-dots {
+  position: absolute;
+  right: 15px;
+  bottom: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rm-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  transition:
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 240ms ease;
+}
+
+.rm-dot[data-on] {
+  width: 14px;
+  background: var(--rm-accent);
+}
+
+/* ─── Compact layout (316×256 on mobile) ─── */
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-scene {
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-remote {
+  width: 56px;
+  padding: 8px 6px 10px;
+  border-radius: 12px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-pad {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 9px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-pad__center {
+  inset: 10px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-keys {
+  grid-template-columns: repeat(2, 18px);
+  gap: 6px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-key--round {
+  width: 18px;
+  height: 18px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-key--rocker {
+  width: 18px;
+  height: 42px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-slide {
+  padding: 11px 12px 0;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-slide__foot {
+  margin: 0 -12px;
+  padding: 9px 12px 11px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-dots {
+  right: 12px;
+  bottom: 14px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-slide__title {
+  font-size: 15.5px;
+}
+
+.rm-demo .ss-stage[data-layout="compact"] .rm-bt-badge {
+  display: none;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .rm-remote,
+  .rm-pad,
+  .rm-pad__dir,
+  .rm-map-bar,
+  .rm-slide,
+  .rm-dot {
+    transition: none;
+  }
+}

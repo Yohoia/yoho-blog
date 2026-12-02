@@ -1,9 +1,9 @@
 ---
 title: yoho-retro-poster
-description: 围绕主题、配色与构图，创作带有复古气息的旅行海报。
-descriptionEn: Create vintage-inspired travel posters through themes, colors, and composition.
-subtitle: 复古旅行海报创作
-subtitleEn: Create vintage travel posters
+description: 提供一到三种颜色，生成一张 2048 × 2048 的无字复古风景插画。
+descriptionEn: Generate a text-free 2048 × 2048 vintage landscape illustration from one to three colors.
+subtitle: 复古风景插画
+subtitleEn: Create vintage landscape illustrations
 url: https://github.com/Yohoia/yoho-retro-poster
 illustration: ../../assets/images/skills/yoho-retro-poster.png
 illustrationAlt: yoho-retro-poster：柠檬树下的人物与机器人展示复古旅行海报，周围环绕山川、海岸与城市插画
