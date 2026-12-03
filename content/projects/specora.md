@@ -7,5 +7,6 @@ summaryEn: Explore brand colors, typography, and layout through a stamp atlas. C
 url: https://specora.yohoia.cn/
 logo: /media/projects/specora.png
 demo: specora
+stack: [Next.js, React, Tokens]
 order: 7
 ---

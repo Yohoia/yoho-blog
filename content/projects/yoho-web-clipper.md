@@ -8,7 +8,7 @@ summary: 正文、选区、书签或截图，一键剪藏。保存为页息 Mark
 summaryEn: Clip articles, selections, bookmarks, or screenshots. Save to PageHush as Markdown, or export MD and ZIP files with images.
 category: 网页剪藏
 categoryEn: Web clipping
-stack: [Chrome MV3, JavaScript]
+stack: [Chrome MV3, JavaScript, Markdown]
 url: https://github.com/Yohoia/yoho-web-clipper/releases/latest
 repository: https://github.com/Yohoia/yoho-web-clipper
 linkLabel: 下载扩展

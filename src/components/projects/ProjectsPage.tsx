@@ -39,6 +39,9 @@ export function ProjectsPage({
                 aria-labelledby={`project-${id}-title`}
               >
                 <div className="project-info">
+                  <span className="project-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <div className="project-identity">
                     {data.logo ? (
                       <Media
@@ -68,10 +71,19 @@ export function ProjectsPage({
                   <p className="project-summary">
                     {locale === "zh" ? data.summary : data.summaryEn}
                   </p>
+                  {data.stack.length > 0 && (
+                    <ul
+                      className="project-stack"
+                      aria-label={locale === "zh" ? "技术栈" : "Tech stack"}
+                    >
+                      {data.stack.map((item) => (
+                        <li key={item} className="project-stack-item">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="project-actions">
-                    <p className="project-number" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
                     <project-links className="project-links">
                       {data.url && (
                         <a

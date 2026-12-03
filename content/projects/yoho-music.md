@@ -7,5 +7,6 @@ summaryEn: Play local music, plugin sources, and podcasts from one queue, with p
 repository: https://github.com/Yohoia/yoho-music
 logo: /media/projects/yoho-music.png
 demo: yoho-music
+stack: [macOS, Go, NSGo]
 order: 5
 ---

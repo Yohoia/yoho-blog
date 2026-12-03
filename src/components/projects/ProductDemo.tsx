@@ -4,7 +4,8 @@ import { PageHushDemo } from "./stageshow/PageHushDemo";
 import { RimoDemo } from "./stageshow/RimoDemo";
 import { SayRelDemo } from "./stageshow/SayRelDemo";
 import { SpecoraDemo } from "./stageshow/SpecoraDemo";
-import { YohoCliDemo } from "./stageshow/YohoCliDemo";
+import { AriloDemo } from "./stageshow/AriloDemo";
+import { TaskHiveDemo } from "./stageshow/TaskHiveDemo";
 import { YohoMusicDemo } from "./stageshow/YohoMusicDemo";
 
 const scenes = {
@@ -13,7 +14,8 @@ const scenes = {
   "yoho-music": YohoMusicDemo,
   rimo: RimoDemo,
   specora: SpecoraDemo,
-  "yoho-cli": YohoCliDemo,
+  arilo: AriloDemo,
+  taskhive: TaskHiveDemo,
 };
 
 export function ProductDemo({

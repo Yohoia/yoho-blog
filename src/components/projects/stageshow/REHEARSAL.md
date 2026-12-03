@@ -123,25 +123,6 @@ Captured & verified:
 
 ---
 
-# Rehearsal: YohoCliDemo
-
-Gold: Native dark `<Window chrome="terminal" lights="grey" title="yoho — zsh">` filling the full `384×272` stage with Yoho CLI's exact cyan-teal (`#77d2d9`) and mint-green (`#7ec48c`) terminal palette, zero mouse cursor (`cursor` omitted), and pure keyboard `a.type` + `keys="bottom-right"` (`↵` / `⌘ K`) rhythm.
-Changed: Grounded frame 1 with the `Yoho CLI v0.7.1` banner and a completed `yoho skill list --remote` output (`speckit v0.1.2`, `clipper v0.4.0`), then ran the live `yoho skill install speckit --target codex` typing and streaming install log right underneath, with bilingual (`zh` / `en`) copy and adaptive dark/light sync.
-
-Beats:
-
-1. Calm opening with `Yoho CLI v0.7.1` banner, remote Codeup skill list, and blinking block caret at the live prompt.
-2. Command `yoho skill install speckit --target codex` types smoothly with solid `<Caret still />`.
-3. `↵` keycap fires (`a.key('enter')`), caret fades out cleanly, and stdout streams line by line (`· 正在从 Codeup 拉取 speckit@0.1.2…` → `✓ 已安装 speckit → Codex` → `› .codex/skills/speckit/SKILL.md` → `就绪 · 已同步 1 个 Skill (0.4s)`), payoff held 2.4s (also used as reduced-motion `poster`).
-4. Caused reset: `⌘ K` keycap fires (`a.key('cmd+k')`) to clear the install block cleanly back to the fresh prompt (loop ~9s).
-
-Captured & verified:
-
-- Desktop wide (`384×272` on `/project`), phone compact (`316×256` at `--width 390`, single-line command with `~` prompt), dark mode (`--dark` poster), English locale (`/en/project` poster), full host card screenshot, `0` console errors.
-- Fixes verified: moved terminal flush to stage (`inset: 0`) and populated frame 1 with `yoho skill list --remote` (cleared `framing`, `empty pane`, `loose list`), kept stdout lines append-only with pure opacity fade and persistent `.yc-caret-slot` (cleared `vanishes with no exit`, `appears with no entrance`, `half-pixel glyph`, `lands on a transform`).
-
----
-
 # Rehearsal: Full Portfolio Diversification Pass (`DiDa`, `Clipper`, `PageHush v2`, `SayRel v2`, `Yoho Music v2`)
 
 Goal: Break all shared `#efeee8` light-well and generic macOS traffic-light/sidebar window uniformity across all 8 projects on `/project` so every project owns an unmistakable ground, material, framing, and interaction rhythm.
@@ -162,3 +143,12 @@ Verified across `/project` (light + dark), `/en/project`, and `390px` mobile: `C
 - **Yoho Music v3** (`YohoMusicDemo.tsx` / `yoho-music-demo.css`): Matched verbatim palette & layout from `Yohoia/yoho-music` `assets/readme/hero.png` & `showcase.png` — warm blush-peach backdrop (`#F7EDE5 → #EDDCCF` light, `#211A1B → #151112` dark), crimson ruby accent `#C8284B` (`#E14264` dark), matte-black `#141313` MacBook Dynamic Notch with crimson EQ bars & play control, and `⌄ 正在播放` native Lyrics panel with crimson `歌词` / `播放队列` pills, split album cover + synced LRC lyrics, and bottom crimson scrubber.
 
 Verified across desktop wide (`--states --gate`), dark mode, `390px` mobile, and `/en/project`: `CONSOLE_ERRORS: 0 []`, `npm run check` (`0` errors), `npm test` (8/8 passed).
+
+---
+
+# Rehearsal: Arilo & TaskHive (`AriloDemo`, `TaskHiveDemo`)
+
+- **Arilo** (`AriloDemo.tsx` / `arilo-demo.css`): Matched verbatim visuals from `Yohoia/Arilo` `assets/readme/panel.png` & `hero.svg` — dark macOS note backdrop (`#161A22 → #0E1116`), flush-to-bottom frosted clipboard dock (`rgba(235,238,245,0.88)` light / `rgba(32,35,42,0.92)` dark) with Arilo mark, search bar, `剪贴板` / `Pinboard` tabs, and horizontal strip of Paste-style cards (`文本` with `#2C2E33` header, `#2E72F6` focus ring & `⌘1` badge; full-bleed `#2E72F6` `#0A84FF` color swatch with `⌘2` badge; `egoist/mygo` GitHub link card). Script selects Card 1, reveals `⌘1`/`⌘2` badges, fires `⌘ 1` to glide the dock away and paste into the note with green `已粘贴` confirmation, then resets cleanly via `⌘ Z` + `⇧⌘V`.
+- **TaskHive** (`TaskHiveDemo.tsx` / `taskhive-demo.css`): Matched verbatim tokens from `Yohoia/TaskHive` `assets/readme/hero.svg` — warm stone-ivory workspace (`#F5EFE6`/`#FDFAF6` light, `#1E1C19`/`#23201C` dark) with honeycomb gold glow (`#F5B731`), TaskHive hexagon logo, isolated `wt/empty-state` worktree chip, left `3px` indigo `#5558E6` accent bar, and crossfading Chief Plan → Real Git Diff (`EmptyState.tsx` `+18 −0` emerald addition) + Independent AI Review (`AI 审核通过 · 0 阻塞`) → human-gated `确认合并` (`已合入 main`).
+
+Verified across desktop wide (`--states --gate`), light/dark full cards, `390px` mobile, and `/en/project`: `CONSOLE_ERRORS: 0 []`, `npm run check` (`0` errors), `npm test` (8/8 passed).

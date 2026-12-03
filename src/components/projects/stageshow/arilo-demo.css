@@ -1,0 +1,511 @@
+/* Arilo Stageshow demo — Authentic macOS bottom clipboard dock (verbatim from Yohoia/Arilo panel.png & hero.svg) */
+
+.ar-demo {
+  --ar-bg-1: #161a22;
+  --ar-bg-2: #0e1116;
+  --ar-note-bg: #1d222c;
+  --ar-note-line: rgba(255, 255, 255, 0.1);
+  --ar-ink: #f3f5fa;
+  --ar-muted: #9aa3b2;
+  --ar-dock-bg: rgba(235, 238, 245, 0.88);
+  --ar-dock-line: rgba(255, 255, 255, 0.65);
+  --ar-dock-ink: #1b1d22;
+  --ar-dock-muted: #616773;
+  --ar-card-bg: #ffffff;
+  --ar-card-head: #2c2e33;
+  --ar-card-ink: #1a1c20;
+  --ar-card-meta: #717682;
+  --ar-accent: #2e72f6;
+  --ar-accent-soft: rgba(46, 114, 246, 0.24);
+  --ar-ok: #34c759;
+
+  & .ss-stage {
+    --ss-font: var(--font-sans, system-ui, -apple-system, sans-serif);
+    --ss-text-strong: var(--ar-ink);
+    --ss-text: var(--ar-muted);
+    overflow: hidden;
+    border-radius: 12px;
+    background:
+      radial-gradient(
+        220px 130px at 78% 14%,
+        rgba(46, 114, 246, 0.2),
+        transparent 72%
+      ),
+      linear-gradient(160deg, var(--ar-bg-1) 0%, var(--ar-bg-2) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+
+  & .ss-stage[data-theme="dark"] {
+    --ar-dock-bg: rgba(32, 35, 42, 0.92);
+    --ar-dock-line: rgba(255, 255, 255, 0.14);
+    --ar-dock-ink: #f0f2f7;
+    --ar-dock-muted: #98a0ae;
+    --ar-card-bg: #262930;
+    --ar-card-head: #1b1d22;
+    --ar-card-ink: #f1f3f8;
+    --ar-card-meta: #8f96a4;
+  }
+}
+
+/* Host-side zero-flash dark sync */
+:root[data-theme="dark"] .ar-demo .ss-stage {
+  --ar-dock-bg: rgba(32, 35, 42, 0.92);
+  --ar-dock-line: rgba(255, 255, 255, 0.14);
+  --ar-dock-ink: #f0f2f7;
+  --ar-dock-muted: #98a0ae;
+  --ar-card-bg: #262930;
+  --ar-card-head: #1b1d22;
+  --ar-card-ink: #f1f3f8;
+  --ar-card-meta: #8f96a4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ar-demo .ss-stage {
+    --ar-dock-bg: rgba(32, 35, 42, 0.92);
+    --ar-dock-line: rgba(255, 255, 255, 0.14);
+    --ar-dock-ink: #f0f2f7;
+    --ar-dock-muted: #98a0ae;
+    --ar-card-bg: #262930;
+    --ar-card-head: #1b1d22;
+    --ar-card-ink: #f1f3f8;
+    --ar-card-meta: #8f96a4;
+  }
+}
+
+.arilo-stageshow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.arilo-stageshow .ar-demo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Stage Layout ─── */
+
+.ar-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Full-height Target Note Surface behind bottom dock (uniform 16px gutters on all 4 sides) */
+.ar-note {
+  position: absolute;
+  inset: 16px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--ar-note-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--ar-note-line),
+    0 8px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ar-note__filler {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 6px;
+  opacity: 0.35;
+}
+
+.ar-note__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ar-note__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ar-ink);
+}
+
+.ar-pasted-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, 0.18);
+  color: #6ee790;
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.ar-pasted-pill[data-on] {
+  opacity: 1;
+}
+
+.ar-note__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ar-note__prev {
+  font-size: 11px;
+  color: var(--ar-muted);
+  line-height: 1.4;
+}
+
+.ar-note__live {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 19px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ar-ink);
+}
+
+.ar-note__caret {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.5px;
+  height: 13px;
+  background: var(--ar-accent);
+  transform: translateY(-50%);
+  animation: ar-blink 1s steps(1) infinite;
+  transition: opacity 140ms ease;
+}
+
+.ar-note__caret[data-hide] {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes ar-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ar-note__inserted {
+  display: inline-block;
+  padding: 0 4px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: transparent;
+  opacity: 0;
+  transition:
+    opacity 220ms ease,
+    background 420ms ease;
+}
+
+.ar-note__inserted[data-on] {
+  opacity: 1;
+}
+
+.ar-note__inserted[data-fresh] {
+  background: var(--ar-accent-soft);
+}
+
+/* ─── Bottom Frosted Arilo Clipboard Dock (flush to bottom edge) ─── */
+
+.ar-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 13px;
+  background: var(--ar-dock-bg);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--ar-dock-line);
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(104%);
+  will-change: transform, opacity;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 0s linear 300ms;
+}
+
+.ar-dock[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 0s linear 0s;
+}
+
+.ar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ar-brand__icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.ar-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(120, 128, 144, 0.14);
+  color: var(--ar-dock-muted);
+  font-size: 10px;
+}
+
+.ar-search__text {
+  color: var(--ar-dock-muted);
+}
+
+.ar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ar-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ar-dock-muted);
+}
+
+.ar-tab[data-active] {
+  background: rgba(46, 114, 246, 0.16);
+  color: var(--ar-accent);
+}
+
+/* ─── Horizontal Clipboard Card Strip (exact panel.png layout!) ─── */
+
+.ar-strip {
+  display: grid;
+  grid-template-columns: 148px 98px 92px;
+  gap: 9px;
+}
+
+.ar-card {
+  display: flex;
+  flex-direction: column;
+  height: 112px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--ar-card-bg);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: box-shadow 200ms ease;
+}
+
+.ar-card--text[data-selected] {
+  box-shadow:
+    0 0 0 2px var(--ar-accent),
+    0 6px 16px rgba(46, 114, 246, 0.28);
+}
+
+.ar-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 8px;
+  background: var(--ar-card-head);
+  color: #f4f6fa;
+  flex-shrink: 0;
+}
+
+.ar-card__kind {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ar-card__type {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ar-card__time {
+  font-size: 8.5px;
+  color: #a8aebc;
+  line-height: 1.2;
+}
+
+.ar-card__app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #121418;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.ar-card__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-card__body--text {
+  justify-content: space-between;
+  padding: 7px 8px 6px;
+}
+
+.ar-card__snippet {
+  margin: 0;
+  font-size: 10.25px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ar-card-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ar-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ar-card__meta {
+  font-size: 9.5px;
+  color: var(--ar-card-meta);
+}
+
+/* Full-bleed cobalt Color Swatch card (exact match to panel.png!) */
+.ar-card__body--swatch {
+  align-items: center;
+  justify-content: center;
+  background: #2e72f6;
+  color: #ffffff;
+}
+
+.ar-swatch__hex {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+/* Link card */
+.ar-card__body--link {
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.ar-link__repo {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ar-card-ink);
+}
+
+.ar-link__host {
+  font-size: 9.5px;
+  color: var(--ar-card-meta);
+}
+
+/* Quick-paste badge (⌘1 / ⌘2) */
+.ar-qbadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--ar-accent);
+  color: #ffffff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.ar-qbadge[data-on] {
+  opacity: 1;
+}
+
+.ar-qbadge--light {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(15, 22, 38, 0.72);
+  color: #ffffff;
+}
+
+/* ─── Compact layout (316×256 on mobile) ─── */
+
+.ar-demo .ss-stage[data-layout="compact"] .ar-note {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 10px 12px;
+}
+
+.ar-demo .ss-stage[data-layout="compact"] .ar-dock {
+  padding: 9px 12px 11px;
+}
+
+.ar-demo .ss-stage[data-layout="compact"] .ar-strip {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.ar-demo .ss-stage[data-layout="compact"] .ar-card {
+  height: 104px;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .ar-pasted-pill,
+  .ar-note__caret,
+  .ar-note__inserted,
+  .ar-dock,
+  .ar-card,
+  .ar-qbadge {
+    transition: none;
+    animation: none;
+  }
+}

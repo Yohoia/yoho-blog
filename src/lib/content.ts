@@ -27,7 +27,8 @@ const projectDemoIds = [
   "yoho-music",
   "rimo",
   "specora",
-  "yoho-cli",
+  "arilo",
+  "taskhive",
 ] as const;
 export type ProjectDemoId = (typeof projectDemoIds)[number];
 
@@ -40,6 +41,7 @@ const projectSchema = common
     repository: z.url().optional(),
     logo: z.string().optional(),
     demo: z.enum(projectDemoIds).optional(),
+    stack: z.array(z.string()).default([]),
     order: z.number(),
     linkLabel: z.string().optional(),
     linkLabelEn: z.string().optional(),

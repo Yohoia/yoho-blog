@@ -49,7 +49,8 @@ test("real content and the published portfolio are available", async () => {
       "Yoho Music",
       "Rimo",
       "Specora",
-      "Yoho CLI",
+      "Arilo",
+      "TaskHive",
     ],
   );
   assert.deepEqual(
@@ -62,7 +63,8 @@ test("real content and the published portfolio are available", async () => {
       "yoho-music",
       "rimo",
       "specora",
-      "yoho-cli",
+      "arilo",
+      "taskhive",
     ],
   );
   const dida = projects.find((entry) => entry.id === "dida-todo")?.data;

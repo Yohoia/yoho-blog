@@ -7,5 +7,6 @@ summaryEn: Map clicks, double clicks, and long presses to Mac keyboard shortcuts
 repository: https://github.com/Yohoia/Rimo
 logo: /media/projects/rimo.png
 demo: rimo
+stack: [macOS, Swift, Bluetooth HID]
 order: 6
 ---

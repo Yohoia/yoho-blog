@@ -9,5 +9,6 @@ linkLabel: DiDa 官网
 linkLabelEn: DiDa website
 logo: /media/projects/dida-logo.png
 demo: dida
+stack: [macOS, Go, MyGo]
 order: 1
 ---

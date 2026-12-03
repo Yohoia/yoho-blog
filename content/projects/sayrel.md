@@ -7,5 +7,6 @@ summaryEn: Dictate, translate, or ask a question from the Mac app you’re using
 url: https://sayrel.yohoia.cn/
 logo: /media/projects/sayrel.svg
 demo: sayrel
+stack: [macOS, Go, MyGo]
 order: 4
 ---

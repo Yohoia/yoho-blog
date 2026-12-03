@@ -8,5 +8,6 @@ url: https://pagehush.yohoia.cn/
 repository: https://github.com/Yohoia/PageHush
 logo: /media/projects/pagehush.png
 demo: pagehush
+stack: [Next.js, Tiptap, MDX]
 order: 3
 ---
