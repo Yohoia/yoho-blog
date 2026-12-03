@@ -15,14 +15,14 @@ by the workflow.
 These repositories use the same workflow and the same dedicated synchronization
 SSH key:
 
-| GitHub repository | Codeup repository |
-| --- | --- |
-| `Yohoia/PageHush` | `69aa892db28d0aba0f5ed47e/PageHush` |
-| `Yohoia/specora` | `69aa892db28d0aba0f5ed47e/specora` |
-| `Yohoia/yoho-blog` | `69aa892db28d0aba0f5ed47e/blog` |
+| GitHub repository             | Codeup repository                               |
+| ----------------------------- | ----------------------------------------------- |
+| `Yohoia/PageHush`             | `69aa892db28d0aba0f5ed47e/PageHush`             |
+| `Yohoia/specora`              | `69aa892db28d0aba0f5ed47e/specora`              |
+| `Yohoia/yoho-blog`            | `69aa892db28d0aba0f5ed47e/blog`                 |
 | `Yohoia/yoho-standard-readme` | `69aa892db28d0aba0f5ed47e/yoho-standard-readme` |
-| `Yohoia/yoho-retro-poster` | `69aa892db28d0aba0f5ed47e/yoho-retro-poster` |
-| `Yohoia/yoho-speckit` | `69aa892db28d0aba0f5ed47e/yoho-speckit` |
+| `Yohoia/yoho-retro-poster`    | `69aa892db28d0aba0f5ed47e/yoho-retro-poster`    |
+| `Yohoia/yoho-speckit`         | `69aa892db28d0aba0f5ed47e/yoho-speckit`         |
 
 Each GitHub repository configures:
 

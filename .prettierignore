@@ -7,3 +7,6 @@ package-lock.json
 design.md
 
 release
+
+# Vendored Stageshow source keeps its upstream formatting.
+src/lib/stageshow/

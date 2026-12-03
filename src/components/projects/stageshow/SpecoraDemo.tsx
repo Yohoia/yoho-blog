@@ -182,10 +182,7 @@ export function SpecoraDemo({ locale }: { locale: Locale }) {
               </div>
 
               {/* Right: Editorial Brand Spec Sheet Card */}
-              <section
-                className="sp-sheet"
-                data-picked={s.picked || undefined}
-              >
+              <section className="sp-sheet" data-picked={s.picked || undefined}>
                 <div className="sp-sheet__head">
                   <div className="sp-sheet__brand">
                     <Text className="sp-sheet__name">FIGMA</Text>

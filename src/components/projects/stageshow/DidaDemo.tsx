@@ -1,14 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  Check,
-  ChevronDown,
-  Minimize2,
-  Moon,
-  Pin,
-  Search,
-} from "lucide-react";
+import { Check, ChevronDown, Minimize2, Moon, Pin, Search } from "lucide-react";
 import type { Locale } from "@/config/locale";
 import { Collapse, Roll, Stage, Text, type Act } from "@/lib/stageshow";
 import { useSiteTheme } from "./useSiteTheme";
